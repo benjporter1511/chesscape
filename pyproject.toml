@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "chess_game"
+version = "0.1.0"
+description = "PvE chess prototype with magic pieces"
+authors = ["Your Name <you@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pygame = "^2.5.0"
+
+[tool.poetry.dev-dependencies]
+# Development-only tools
+mypy = "^1.5.1"
+black = "^24.3.0"
+pytest = "^7.4.0"
