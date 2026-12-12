@@ -14,7 +14,7 @@ class SquareColour(Enum):
     DARK = (53, 53, 53)
     LIGHT_HIGHLIGHTED = (100, 249, 83)
     DARK_HIGHLIGHTED = (0, 228, 10)
-   
+
 class PieceType(Enum):
     PAWN = auto()
     ROOK = auto()

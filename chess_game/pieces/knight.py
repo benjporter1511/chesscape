@@ -18,7 +18,7 @@ class Knight(Piece):
             "chess_game/data/sprites/chess_piece_2_black_knight.png"
         )
 
-    
+
     def get_moves(self, board: Board) -> list[Square]:
         positions: list[Position] = []
         current_position = self.square.position

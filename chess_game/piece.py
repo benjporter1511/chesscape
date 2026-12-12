@@ -15,11 +15,11 @@ if TYPE_CHECKING:
 
 class Piece:
     def __init__(
-        self, 
-        name: str, 
-        colour: Colour, 
+        self,
+        name: str,
+        colour: Colour,
         piece_type: PieceType,
-        player_piece: bool, 
+        player_piece: bool,
         value: int = 0,
         sprite_path: str | None = None,
         sprite: Surface | None = None
@@ -50,7 +50,7 @@ class Piece:
                 if square:
                     squares.append(square)
         return squares
-    
+
 
     def load_sprite(self, white_path: str, black_path: str):
         path = white_path if self.colour == Colour.WHITE else black_path

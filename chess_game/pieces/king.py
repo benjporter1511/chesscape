@@ -9,7 +9,7 @@ from chess_game.position import Position
 if TYPE_CHECKING:
     from chess_game.board import Board
     from chess_game.square import Square
-    
+
 class King(Piece):
     def __init__(self, colour: Colour, player_piece: bool):
         super().__init__("king", colour, PieceType.KING, player_piece, value=0)

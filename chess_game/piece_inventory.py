@@ -21,6 +21,6 @@ class PieceInventory:
 
     def all_unlocked_pieces(self) -> list[Piece]:
         return self.unlocked_pieces
-    
+
     def is_piece_unlocked(self, piece: Piece) -> bool:
         return piece in self.unlocked_pieces

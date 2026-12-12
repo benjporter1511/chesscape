@@ -40,11 +40,11 @@ class Board:
 
     def get_square(self, pos: Position) -> Square | None:
         return self.squares.get(pos, None)
-    
+
     def get_piece(self, pos: Position) -> Piece | None:
         square = self.squares.get(pos, None)
         return square.piece if square else None
-    
+
     def place_piece(self, piece: Piece, position: Position):
         square = self.squares[position]
         square.piece = piece
@@ -53,10 +53,10 @@ class Board:
     def is_empty(self, position: Position) -> bool:
         square = self.get_square(position)
         return square is not None and square.piece is None
-    
+
     def switch_turn(self):
         self.turn = Colour.BLACK if self.turn == Colour.WHITE else Colour.WHITE
-    
+
     def is_enemy(self, position: Position, colour: Colour) -> bool:
         piece = self.get_piece(position)
         return piece is not None and piece.colour != colour
@@ -72,12 +72,12 @@ class Board:
         if from_square is None or to_square is None:
             # some log here eventually
             return False
-        
+
         if from_square.piece is None:
             return False
-        
+
         piece = from_square.piece
-        
+
         # Remove piece from old square
         from_square.piece = None
         piece.square = None
@@ -87,7 +87,7 @@ class Board:
             # Capture the piece
             captured_piece = to_square.piece
             captured_piece.square = None  # Remove captured piece from board
-        
+
         # Place piece on new square
         to_square.piece = piece
         piece.square = to_square
@@ -100,12 +100,12 @@ class Board:
             piece_captured=captured_piece, # pretty sure this is wrong
         )
         self.record_move(move)
-        
+
         self.switch_turn()
         print("moves recorded:", self.move_history)
-        
+
         return True
-    
+
     def record_move(self, move: Move):
         self.move_count += 1
         self.move_history[self.move_count] = move
@@ -113,7 +113,7 @@ class Board:
     def draw(self, screen: Surface):
         for square in self.squares.values():
             square.draw(screen)
-    
+
     def setup_standard_board(self):
         # Pawns
         for x in range(8):

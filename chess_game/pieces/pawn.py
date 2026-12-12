@@ -40,7 +40,7 @@ class Pawn(Piece):
             positions.append(one_ahead)
             if not self.has_moved and board.is_empty(two_ahead):
                 positions.append(two_ahead)
-            
+
         for diagonal_position in [diagonal_left, diagonal_right]:
             if diagonal_position.in_bounds() and board.is_enemy(diagonal_position, self.colour):
                 positions.append(diagonal_position)

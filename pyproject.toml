@@ -19,3 +19,23 @@ dev = [
 [tool.uv]
 # Run straight from the repo root (`uv run python -m chess_game.main`); no build/install step.
 package = false
+
+[tool.ruff]
+  line-length = 100
+
+  [tool.ruff.lint]
+  select = [
+      "E",    # pycodestyle errors: basic style problems
+      "W",    # pycodestyle warnings: trailing whitespace etc.
+      "F",    # pyflakes: unused imports and variables, undefined names (real bugs)
+      "I",    # isort: sorted, grouped imports
+      "B",    # flake8-bugbear: common bug patterns
+      "UP",   # pyupgrade: modern syntax for your Python version
+      "SIM",  # flake8-simplify: suggests simpler code
+  ]
+  ignore = [  
+      "E501", # line too long: the formatter handles line length
+  ]   
+
+  [tool.ruff.lint.isort]
+  known-first-party = ["chess_game"]

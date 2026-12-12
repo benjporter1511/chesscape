@@ -44,19 +44,19 @@ while running:
                     from_pos = selected_piece.square.position
                     to_pos = clicked_square.position
                     board.move_piece(from_pos, to_pos)
-                    
+
                     # Clear selection and highlights
                     for sq in highlighted_squares:
                         sq.highlight = False
                     highlighted_squares = []
                     selected_piece = None
-                    
+
                 elif clicked_square.piece is not None and clicked_square.piece.colour == board.turn:
                     # Selecting a different piece of the same color
                     # Clear old highlights
                     for sq in highlighted_squares:
                         sq.highlight = False
-                    
+
                     # Select new piece
                     selected_piece = clicked_square.piece
                     highlighted_squares = selected_piece.get_moves(board)
@@ -70,13 +70,13 @@ while running:
                     selected_piece = None
 
     board.draw(screen)
-    
+
     # Draw turn indicator
     turn_text = "White's Turn" if board.turn == Colour.WHITE else "Black's Turn"
     text_color = (255, 255, 255) if board.turn == Colour.WHITE else (0, 0, 0)
     text_surface = font.render(turn_text, True, text_color)
     screen.blit(text_surface, (10, 10))
-    
+
     pygame.display.flip()
 
 pygame.quit()
