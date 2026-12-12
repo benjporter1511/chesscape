@@ -3,11 +3,11 @@ from typing import TYPE_CHECKING, List
 import pygame
 from chess_game.game_types import Colour, PieceType
 from chess_game.position import Position
-from piece import Piece
+from chess_game.piece import Piece
 
 if TYPE_CHECKING:
-    from board import Board
-    from square import Square
+    from chess_game.board import Board
+    from chess_game.square import Square
 
 class Pawn(Piece):
     def __init__(self, colour: Colour, player_piece: bool):

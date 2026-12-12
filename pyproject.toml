@@ -1,15 +1,20 @@
-[tool.poetry]
-name = "chess_game"
+[project]
+name = "chesscape"
 version = "0.1.0"
-description = "PvE chess prototype with magic pieces"
-authors = ["Your Name <you@example.com>"]
+description = "PvE chess roguelike: beat gimmick AI bosses, gain abilities, escape"
+readme = "CLAUDE.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pygame>=2.6.1",
+]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-pygame = "^2.5.0"
+[dependency-groups]
+dev = [
+    "black>=24.3.0",
+    "mypy>=1.5.1",
+    "pytest>=8.0",
+]
 
-[tool.poetry.dev-dependencies]
-# Development-only tools
-mypy = "^1.5.1"
-black = "^24.3.0"
-pytest = "^7.4.0"
+[tool.uv]
+# Run straight from the repo root (`uv run python -m chess_game.main`); no build/install step.
+package = false

@@ -1,5 +1,5 @@
 import pygame
-from board import Board
+from chess_game.board import Board
 from chess_game.square import Square
 from chess_game.utils import BOARD_SIZE, get_square_from_mouse
 from chess_game.game_types import Colour

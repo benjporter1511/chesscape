@@ -3,7 +3,7 @@ from chess_game.game_types import Colour, DirectionFunction
 from chess_game.position import Position
 
 if TYPE_CHECKING:
-    from board import Board
+    from chess_game.board import Board
     from chess_game.square import Square
 
 

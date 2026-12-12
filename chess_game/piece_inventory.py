@@ -1,6 +1,6 @@
 from typing import List
 from chess_game.game_types import PieceType
-from piece import Piece
+from chess_game.piece import Piece
 
 class PieceInventory:
     """Holds all unlocked pieces, colour agnostic."""

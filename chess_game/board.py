@@ -12,7 +12,7 @@ from chess_game.square import Square
 from chess_game.utils import BOARD_SIZE
 from chess_game.game_types import Colour
 from chess_game.position import Position
-from piece import Piece
+from chess_game.piece import Piece
 
 BoardPieces = dict[Position, Optional[Piece]]
 

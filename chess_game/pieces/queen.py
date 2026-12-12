@@ -3,8 +3,8 @@ from typing import TYPE_CHECKING, List
 import pygame
 from chess_game.game_types import DirectionFunction, PieceType, Colour
 from chess_game.utils import collect_moves_in_direction
-from piece import Piece
-from position import Position
+from chess_game.piece import Piece
+from chess_game.position import Position
 
 if TYPE_CHECKING:
     from chess_game.board import Board
