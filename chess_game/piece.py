@@ -45,7 +45,8 @@ class Piece:
         for position in positions:
             if position.in_bounds():
                 square = board.get_square(position)
-                squares.append(square)
+                if square:
+                    squares.append(square)
         return squares
     
 

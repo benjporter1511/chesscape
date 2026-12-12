@@ -24,6 +24,8 @@ while running:
 
         elif event.type == pygame.MOUSEBUTTONDOWN:
             clicked_square = get_square_from_mouse(board, mouse_x, mouse_y)
+            if clicked_square is None:
+                continue
 
             if selected_piece is None:
                 # No piece selected - try to select one

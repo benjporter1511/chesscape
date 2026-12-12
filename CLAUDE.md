@@ -58,7 +58,7 @@ In `main.py`, clicking your own piece calls `piece.get_moves(board)` and highlig
 
 Fix these as you go. Tick them off or delete them once they're done.
 
-- [ ] **A pawn on the last rank crashes the game.** In `pieces/pawn.py`, `board.is_empty(one_ahead)` isn't bounds-checked. `Board.get_square` raises `KeyError` for an off-board position. `Board.is_empty`'s `square is not None` check never runs because the dict lookup raises first.
+- [x] **A pawn on the last rank crashed the game.** Fixed: `Board.get_square` and `get_piece` now return `None` for off-board positions, and `is_empty`, `is_enemy` and `move_piece` handle that safely. `place_piece` still raises on an off-board position, on purpose: placing a piece off the board is a programming error.
 - [ ] `Piece.get_moves` does `return NotImplementedError`. It should `raise NotImplementedError`.
 - [ ] The game loop has no `pygame.time.Clock().tick(60)`, so it runs at 100% CPU.
 - [ ] `Piece.draw` rescales the sprite every frame. Scale it once when it loads.
@@ -76,7 +76,7 @@ Work roughly in this order. Each phase should end with the game runnable and the
 ### Phase 0: Housekeeping (mostly done)
 - [x] Move from Poetry and the committed `venv/` to uv. Untrack `venv/`, `__pycache__/` and `poetry.lock`.
 - [x] Make all imports fully qualified (`chess_game.*`).
-- [ ] Run `uv sync` and commit `uv.lock`.
+- [x] Run `uv sync` and commit `uv.lock`.
 - [ ] Fix the quick bugs in "Known issues" above.
 
 ### Phase 1: Complete, correct chess rules
@@ -115,6 +115,7 @@ Design this so new bosses plug in without special cases in `Board`:
 - Saving and loading progress.
 
 ## Working notes for agents
-- The user is building this as a personal project and is still learning the codebase. Explain non-obvious changes briefly.
+- **No Claude attribution in git.** Never add `Co-Authored-By: Claude` trailers, "Generated with Claude Code" lines or any other AI attribution to commit messages or PR descriptions.
+- **The user writes the code; Claude reviews.** This is a project for keeping the user's own coding skills sharp. By default, don't implement features or fixes. Instead, explain what needs doing and why, point to the relevant files and lines, suggest an approach and edge cases, and review the user's changes when they're done. Write code only when the user asks. Tooling and housekeeping (setup, config, keeping this file up to date) are fine to offer to do.
 - Keep changes incremental and the game runnable. Check with `uv run python -m chess_game.main` (with `SDL_VIDEODRIVER=dummy` for a headless smoke test) and `uv run pytest`.
 - Update this file when you finish roadmap items or change conventions. It's the handoff record between sessions.

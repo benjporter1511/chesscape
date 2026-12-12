@@ -36,11 +36,12 @@ class Board:
         self.move_history: dict[int, Move] = {}
         self.move_count: int = 0
 
-    def get_square(self, pos: Position) -> Square:
-        return self.squares[pos]
+    def get_square(self, pos: Position) -> Square | None:
+        return self.squares.get(pos, None)
     
     def get_piece(self, pos: Position) -> Optional[Piece]:
-        return self.squares[pos].piece
+        square = self.squares.get(pos, None)
+        return square.piece if square else None
     
     def place_piece(self, piece: "Piece", position: Position):
         square = self.squares[position]
@@ -55,9 +56,8 @@ class Board:
         self.turn = Colour.BLACK if self.turn == Colour.WHITE else Colour.WHITE
     
     def is_enemy(self, position: Position, colour: Colour) -> bool:
-        if self.is_empty(position):
-            return False
-        return self.squares[position].piece.colour != colour
+        piece = self.get_piece(position)
+        return piece is not None and piece.colour != colour
 
     def move_piece(self, from_pos: Position, to_pos: Position) -> bool:
         """
@@ -66,6 +66,10 @@ class Board:
         """
         from_square = self.get_square(from_pos)
         to_square = self.get_square(to_pos)
+
+        if from_square is None or to_square is None:
+            # some log here eventually
+            return False
         
         if from_square.piece is None:
             return False

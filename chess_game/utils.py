@@ -1,4 +1,6 @@
-from typing import TYPE_CHECKING, Tuple
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Optional, Tuple
 from chess_game.game_types import Colour, DirectionFunction
 from chess_game.position import Position
 
@@ -11,14 +13,14 @@ CELL_SIZE = 100
 BOARD_SIZE = CELL_SIZE * 8
 PNG_SCALE_FACTOR = 0.45
 
-def get_square_from_mouse(board: "Board", mouse_x: int, mouse_y: int) -> "Square":
+def get_square_from_mouse(board: Board, mouse_x: int, mouse_y: int) -> Optional[Square]:
     col = mouse_x // board.cell_size
     row = mouse_y // board.cell_size
     return board.get_square(Position(col, row))
 
 
 def collect_moves_in_direction(
-    board: "Board", 
+    board: Board, 
     start_position: Position,
     colour: Colour,
     direction_func: DirectionFunction,
