@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import TYPE_CHECKING, List
 
 import pygame
@@ -18,7 +20,7 @@ class Rook(Piece):
             "chess_game/data/sprites/chess_piece_2_black_rook.png"
         )
 
-    def get_moves(self, board: "Board") -> List["Square"]:
+    def get_moves(self, board: Board) -> List[Square]:
         positions: List[Position] = []
         current_position = self.square.position
 

@@ -1,4 +1,5 @@
-# from __future__ import annotations
+from __future__ import annotations
+
 from typing import TYPE_CHECKING, List
 
 import pygame
@@ -21,7 +22,7 @@ class Bishop(Piece):
         )
 
 
-    def get_moves(self, board: "Board") -> List["Square"]:
+    def get_moves(self, board: Board) -> List[Square]:
         positions: List[Position] = []
         current_position = self.square.position
 

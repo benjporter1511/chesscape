@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from dataclasses import dataclass
 from typing import Optional
 
@@ -43,7 +45,7 @@ class Board:
         square = self.squares.get(pos, None)
         return square.piece if square else None
     
-    def place_piece(self, piece: "Piece", position: Position):
+    def place_piece(self, piece: Piece, position: Position):
         square = self.squares[position]
         square.piece = piece
         piece.square = square

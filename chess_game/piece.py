@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import TYPE_CHECKING, List, Optional
 
 from pygame import Surface, Rect
@@ -30,18 +32,18 @@ class Piece:
         self._sprite_path = sprite_path
         self.sprite = sprite
         self.has_moved: bool = False
-        self.square: Optional["Square"] = None
+        self.square: Optional[Square] = None
 
 
-    def get_moves(self, board: "Board") -> List["Square"]:
+    def get_moves(self, board: Board) -> List[Square]:
         """
         Gets all possible squares a piece of type X can move to
         """
         return NotImplementedError
 
 
-    def positions_to_squares(self, board: "Board", positions: List[Position]) -> List["Square"]:
-        squares: List["Square"] = []
+    def positions_to_squares(self, board: Board, positions: List[Position]) -> List[Square]:
+        squares: List[Square] = []
         for position in positions:
             if position.in_bounds():
                 square = board.get_square(position)

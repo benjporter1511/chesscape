@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import pygame
 from chess_game.board import Board
 from chess_game.square import Square
@@ -13,7 +15,7 @@ board = Board()
 board.setup_standard_board()
 
 selected_piece = None
-highlighted_squares: list["Square"] = []
+highlighted_squares: list[Square] = []
 
 running = True
 while running:
