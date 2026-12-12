@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING
 
-import pygame
 from chess_game.game_types import Colour, PieceType
-from chess_game.position import Position
 from chess_game.piece import Piece
+from chess_game.position import Position
 
 if TYPE_CHECKING:
     from chess_game.board import Board
@@ -19,8 +18,8 @@ class Pawn(Piece):
             "chess_game/data/sprites/chess_piece_2_black_pawn.png"
         )
 
-    def get_moves(self, board: Board) -> List[Square]:
-        positions: List[Position] = []
+    def get_moves(self, board: Board) -> list[Square]:
+        positions: list[Position] = []
         current_position = self.square.position
 
         if self.player_piece:

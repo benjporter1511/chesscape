@@ -79,6 +79,19 @@ Work roughly in this order. Each phase should end with the game runnable and the
 - [x] Run `uv sync` and commit `uv.lock`.
 - [ ] Fix the quick bugs in "Known issues" above.
 
+### Phase 0.5: Tooling, CI and logging (planned; start after the Known issues bugs are fixed)
+The user wants this in place before making bigger changes on feature branches. **The user is setting this up themselves** (their first time configuring ruff and CI), so Claude guides and reviews: explain the options and why, don't write the config for them.
+- **Ruff for linting and formatting.** Add `ruff` to the dev group. Use `ruff format` in place of `black`, and drop `black` once ruff is in. Configure it in `pyproject.toml` (`[tool.ruff]`, target py312, a sensible rule set to start with, e.g. `E`, `F`, `I` for import sorting, `B`, `UP`, then grow it). Expect a first pass to flag unused imports (`pygame`, `Tuple` in the piece files) and `List`/`Optional` → `list`/`X | None`. Keep that first cleanup as its own commit.
+- **mypy** is already a dev dependency. Get it passing, or close (start non-strict), and add a `[tool.mypy]` section.
+- **CI with GitHub Actions** (`.github/workflows/ci.yml`). On push to `main` and on pull requests: `astral-sh/setup-uv`, `uv sync --locked`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy chess_game` and `uv run pytest`. Run pytest headless (`SDL_VIDEODRIVER=dummy`). Note that pytest exits with code 5 when it finds no tests, so either add a first test or allow that until tests exist.
+- Optional: **pre-commit hooks** (ruff check and format) so problems are caught before a push. Also consider branch protection on `main` that requires CI to pass.
+- **Better console logging.** Replace the `print` debugging (e.g. `Board.move_piece` printing the whole history) with Python's `logging` module:
+  - set up one logger in `main.py` with a clear format (time, level, module, message), with the level controlled by an env var or flag (e.g. `CHESSCAPE_LOG=DEBUG`)
+  - use `logger = logging.getLogger(__name__)` in each module, with `debug` for moves and `warning` for rejected or invalid actions (e.g. the `# some log here eventually` spot in `Board.move_piece`)
+  - catch unhandled exceptions in the game loop and log them with a full traceback (`logger.exception`) before exiting
+  - optional: a log file as well as the console, and quietening the pygame banner (`PYGAME_HIDE_SUPPORT_PROMPT=1`)
+  - this is game code, so the user writes it and Claude reviews
+
 ### Phase 1: Complete, correct chess rules
 - **Legal-move filtering.** Keep `get_moves` as pseudo-legal move generation. Add a board-level `legal_moves(piece)` that tries each move, checks whether the mover's own king is attacked, and undoes the move. This needs:
   - `is_square_attacked(pos, by_colour)`
@@ -116,6 +129,6 @@ Design this so new bosses plug in without special cases in `Board`:
 
 ## Working notes for agents
 - **No Claude attribution in git.** Never add `Co-Authored-By: Claude` trailers, "Generated with Claude Code" lines or any other AI attribution to commit messages or PR descriptions.
-- **The user writes the code; Claude reviews.** This is a project for keeping the user's own coding skills sharp. By default, don't implement features or fixes. Instead, explain what needs doing and why, point to the relevant files and lines, suggest an approach and edge cases, and review the user's changes when they're done. Write code only when the user asks. Tooling and housekeeping (setup, config, keeping this file up to date) are fine to offer to do.
+- **The user writes the code; Claude reviews.** This is a project for keeping the user's own coding skills sharp. By default, don't implement features or fixes. Instead, explain what needs doing and why, point to the relevant files and lines, suggest an approach and edge cases, and review the user's changes when they're done. Write code only when the user asks. Small housekeeping (keeping this file up to date, trivial mechanical edits the user asks for) is fine to offer to do. Tooling the user wants to learn, like ruff, mypy and CI, they set up themselves.
 - Keep changes incremental and the game runnable. Check with `uv run python -m chess_game.main` (with `SDL_VIDEODRIVER=dummy` for a headless smoke test) and `uv run pytest`.
 - Update this file when you finish roadmap items or change conventions. It's the handoff record between sessions.

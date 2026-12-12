@@ -1,29 +1,29 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
 from pygame import Surface
+
+from chess_game.game_types import Colour
+from chess_game.piece import Piece
 from chess_game.pieces.bishop import Bishop
 from chess_game.pieces.king import King
 from chess_game.pieces.knight import Knight
 from chess_game.pieces.pawn import Pawn
 from chess_game.pieces.queen import Queen
 from chess_game.pieces.rook import Rook
+from chess_game.position import Position
 from chess_game.square import Square
 from chess_game.utils import BOARD_SIZE
-from chess_game.game_types import Colour
-from chess_game.position import Position
-from chess_game.piece import Piece
 
-BoardPieces = dict[Position, Optional[Piece]]
+BoardPieces = dict[Position, Piece | None]
 
 @dataclass
 class Move:
     from_pos: Position
     to_pos: Position
     piece_moved: Piece
-    piece_captured: Optional[Piece] = None
+    piece_captured: Piece | None = None
 
 class Board:
     def __init__(self, size: int = BOARD_SIZE):
@@ -41,7 +41,7 @@ class Board:
     def get_square(self, pos: Position) -> Square | None:
         return self.squares.get(pos, None)
     
-    def get_piece(self, pos: Position) -> Optional[Piece]:
+    def get_piece(self, pos: Position) -> Piece | None:
         square = self.squares.get(pos, None)
         return square.piece if square else None
     

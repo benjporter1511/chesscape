@@ -1,10 +1,11 @@
-from typing import List
+
 from chess_game.game_types import PieceType
 from chess_game.piece import Piece
 
+
 class PieceSet:
     def __init__(self):
-        self.pieces: List[Piece] = []
+        self.pieces: list[Piece] = []
 
     def add_piece(self, piece: Piece):
         self.pieces.append(piece)
@@ -26,8 +27,8 @@ class PieceSet:
             counts[PieceType.QUEEN] == 1
         )
 
-    def get_pieces_by_type(self, piece_type: PieceType) -> List[Piece]:
+    def get_pieces_by_type(self, piece_type: PieceType) -> list[Piece]:
         return [p for p in self.pieces if p.piece_type == piece_type]
 
-    def all_pieces(self) -> List[Piece]:
+    def all_pieces(self) -> list[Piece]:
         return self.pieces

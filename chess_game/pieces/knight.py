@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List, Tuple
+from typing import TYPE_CHECKING
 
-import pygame
-from chess_game.game_types import DirectionFunction, PieceType, Colour
+from chess_game.game_types import Colour, DirectionFunction, PieceType
 from chess_game.piece import Piece
 from chess_game.position import Position
 
@@ -20,11 +19,11 @@ class Knight(Piece):
         )
 
     
-    def get_moves(self, board: Board) -> List[Square]:
-        positions: List[Position] = []
+    def get_moves(self, board: Board) -> list[Square]:
+        positions: list[Position] = []
         current_position = self.square.position
 
-        directions: List[DirectionFunction] = [
+        directions: list[DirectionFunction] = [
             lambda p, _: p.forward().right(2),
             lambda p, _: p.forward().left(2),
             lambda p, _: p.backward().right(2),

@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import pygame
+
 from chess_game.board import Board
+from chess_game.game_types import Colour
 from chess_game.square import Square
 from chess_game.utils import BOARD_SIZE, get_square_from_mouse
-from chess_game.game_types import Colour
 
 pygame.init()
 screen = pygame.display.set_mode((BOARD_SIZE, BOARD_SIZE))

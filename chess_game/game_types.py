@@ -1,10 +1,9 @@
+from collections.abc import Callable
 from enum import Enum, auto
-from typing import Callable, Optional
 
 from chess_game.position import Position
 
-
-DirectionFunction = Callable[[Position, Optional[int]], Position]
+DirectionFunction = Callable[[Position, int | None], Position]
 
 class Colour(Enum):
     WHITE = (255, 255, 255)

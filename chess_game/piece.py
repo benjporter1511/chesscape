@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List, Optional
+from typing import TYPE_CHECKING
 
-from pygame import Surface, Rect
 import pygame
+from pygame import Rect, Surface
 
 from chess_game.game_types import Colour, PieceType
 from chess_game.position import Position
@@ -32,18 +32,18 @@ class Piece:
         self._sprite_path = sprite_path
         self.sprite = sprite
         self.has_moved: bool = False
-        self.square: Optional[Square] = None
+        self.square: Square | None = None
 
 
-    def get_moves(self, board: Board) -> List[Square]:
+    def get_moves(self, board: Board) -> list[Square]:
         """
         Gets all possible squares a piece of type X can move to
         """
         return NotImplementedError
 
 
-    def positions_to_squares(self, board: Board, positions: List[Position]) -> List[Square]:
-        squares: List[Square] = []
+    def positions_to_squares(self, board: Board, positions: list[Position]) -> list[Square]:
+        squares: list[Square] = []
         for position in positions:
             if position.in_bounds():
                 square = board.get_square(position)
